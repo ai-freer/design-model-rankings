@@ -15,10 +15,37 @@ const FIELD_LABELS = {
   method: 'fieldMethod'
 };
 
-const categories = snapshot.categories.map((category) => ({
-  ...category,
-  boards: snapshot.boards.filter((board) => board.category === category.id)
-}));
+const SHORT_SOURCE_NAMES = new Map([
+  ['LMArena / arena.ai', 'LMArena'],
+  ['OpenArt Arena', 'OpenArt'],
+  ['Spline Arena', 'Spline'],
+  ['Rapidata', 'Rapidata']
+]);
+
+function groupBoards(boards) {
+  const multipleSources = new Set(boards.map((board) => board.source.name)).size > 1;
+  const groups = new Map();
+  for (const board of boards) {
+    const key = board.module || (multipleSources ? board.source.name : '');
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(board);
+  }
+
+  const openArt = groups.get('OpenArt Arena');
+  const film = openArt?.find((board) => board.id === 'openart-film-video');
+  const adsIndex = openArt?.findIndex((board) => board.id === 'openart-ads-video') ?? -1;
+  if (film && adsIndex >= 0) {
+    const [ads] = openArt.splice(adsIndex, 1);
+    openArt.splice(openArt.indexOf(film) + 1, 0, ads);
+  }
+
+  return [...groups];
+}
+
+const categories = snapshot.categories.map((category) => {
+  const groups = groupBoards(snapshot.boards.filter((board) => board.category === category.id));
+  return { ...category, groups, boards: groups.flatMap(([, boards]) => boards) };
+});
 const boardsById = new Map(snapshot.boards.map((board) => [board.id, board]));
 const models = new Map();
 for (const board of snapshot.boards) {
@@ -194,28 +221,23 @@ function renderCategoryTabs() {
 function renderCategoryPanel() {
   const category = categories.find((item) => item.id === state.categoryId);
   const panel = byId('category-panel');
-  const groups = new Map();
-  for (const board of category.boards) {
-    const key = board.module || '';
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(board);
-  }
-  const index = [...groups].map(([label, boards]) => '<div class="index-group">'
-    + (label ? '<strong>' + dataHtml(label) + '</strong>' : '')
-    + '<nav class="board-index" aria-label="' + escapeHtml(t('boardNavigation', { label: translateData(label || category.label) })) + '">'
+  const groups = category.groups.map(([key, boards]) => [SHORT_SOURCE_NAMES.get(key) ?? translateData(key), boards]);
+  const index = groups.map(([label, boards]) => '<div class="index-group">'
+    + (label ? '<strong>' + escapeHtml(label) + '</strong>' : '')
+    + '<nav class="board-index" aria-label="' + escapeHtml(t('boardNavigation', { label: label || translateData(category.label) })) + '">'
     + boards.map((board) => '<a href="#board-' + board.id + '">' + escapeHtml(boardTitle(board)) + '</a>').join('') + '</nav></div>').join('');
   byId('subnav').innerHTML = category.boards.length > 1 ? index : '';
   byId('subnav').scrollLeft = 0;
-  byId('subnav-select').innerHTML = [...groups].map(([label, boards]) => {
+  byId('subnav-select').innerHTML = groups.map(([label, boards]) => {
     const options = boards.map((board) => '<option value="board-' + board.id + '">' + escapeHtml(boardTitle(board)) + '</option>').join('');
-    return label ? '<optgroup label="' + dataHtml(label) + '">' + options + '</optgroup>' : options;
+    return label ? '<optgroup label="' + escapeHtml(label) + '">' + options + '</optgroup>' : options;
   }).join('');
   panel.setAttribute('aria-labelledby', 'tab-' + category.id);
   const legend = '<div class="panel-note"><p>' + dataHtml(category.description) + '</p>'
     + '<ul class="legend" aria-label="' + t('legend') + '"><li><i class="legend-dot"></i>' + t('officialScore') + '</li>'
     + '<li><i class="legend-ci"></i>' + t('confidenceInterval') + '</li>'
     + '<li><i class="legend-leader"></i>' + t('leader') + '</li><li>' + t('truncatedAxis') + '</li></ul></div>';
-  panel.innerHTML = legend + [...groups].map(([label, boards]) => (label ? '<h3 class="module-heading">' + dataHtml(label) + '</h3>' : '')
+  panel.innerHTML = legend + groups.map(([label, boards]) => (label ? '<h3 class="module-heading">' + escapeHtml(label) + '</h3>' : '')
     + '<div class="board-stack">' + boards.map((board) => renderBoard(board, label ? 4 : 3)).join('') + '</div>').join('');
   syncBoardNav();
   updateScrollFades();
@@ -378,7 +400,7 @@ function renderButterfly() {
     container.innerHTML = '<div class="empty-state"><strong>' + t('compareEmpty') + '</strong><p>' + t('compareEmptyHelp') + '</p></div>';
     return;
   }
-  const items = snapshot.boards.map((board) => ({
+  const items = categories.flatMap((category) => category.boards).map((board) => ({
     board,
     axis: scoreDomain(board),
     a: board.rows.find((row) => row.modelId === state.pickA),
