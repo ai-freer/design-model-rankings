@@ -160,6 +160,11 @@ window.RANKINGS_OFFICIAL_EN = {
     "metric": "Elo",
     "method": "Video models animate a source image into video with audio. Validated private evaluators choose between two outputs in blind pairwise comparisons. Artificial Analysis calculates Elo from these votes."
   },
+  "openart-ads-video": {
+    "title": "Video Leaderboard · Ads",
+    "metric": "Overall score",
+    "method": "Creative professionals compare pairs of ads blind, one criterion at a time. OpenArt fits criterion scores with Bradley–Terry and combines them using the published weights. General capabilities count for 30%. Text and logo rendering accuracy, product and brand consistency, product realism, and scene-product logic each count for 17.5%."
+  },
   "openart-film-video": {
     "title": "Video Leaderboard · Film",
     "metric": "Overall score",
@@ -179,6 +184,13 @@ window.RANKINGS_OFFICIAL_EN = {
 
 // English translations of the site’s editorial copy and snapshot annotations.
 window.RANKINGS_EN = {
+  "文生视频、图生视频、商业广告、影视、动态设计和视频编辑": "Text-to-video, image-to-video, ads, filmmaking, motion design, and video editing.",
+  "官方详情榜全部 11 条": "All 11 entries on the official detailed leaderboard",
+  "MiniMax H3 为 1,000 分锚点，原榜未给出该条总分的置信区间。": "The official board uses MiniMax H3 as the 1,000-point anchor and leaves its overall score confidence interval blank.",
+  "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。": "This update verified OpenArt Ads. This board uses the earlier verified results.",
+  "Codex · OpenArt Arena 官方榜单核验": "Codex · Verified against the official OpenArt Arena leaderboard",
+  "视频分类新增 OpenArt Arena 商业广告榜（Ads），收录官方详情榜全部 11 个模型。": "Added OpenArt Arena’s Ads board to Video, covering all 11 ranked models on the official detail page.",
+  "本次只核验 OpenArt Arena 的 Ads 详情榜与评测方法，其余 35 个榜单沿用此前的快照数据。": "This update verifies the OpenArt Arena Ads leaderboard and methodology. The other 35 boards use earlier snapshot data.",
   "前端能力": "Frontend",
   "从网页应用整体表现，到特定设计与交付任务。": "From overall web app performance to specific design and delivery tasks.",
   "用同一提示生成网页应用，适合先看前端整体表现。": "Models build web apps from the same prompts, making this a good starting point for judging overall frontend performance.",

@@ -245,6 +245,12 @@ function buildOutputs() {
       rowCount: rows.length,
       modelCount: new Set(rows.map((row) => row.modelId)).size,
       carriedForwardBoards: snapshot.boards.filter((board) => board.carriedForward).map((board) => board.id),
+      carriedForwardDetails: snapshot.boards.filter((board) => board.carriedForward).map((board) => ({
+        id: board.id,
+        title: board.title,
+        url: board.source.url,
+        ...board.carriedForward
+      })),
       newModels: index === 0 ? [] : firstSeenModels,
       counts: countChanges(changes),
       changes

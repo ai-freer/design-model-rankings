@@ -140,10 +140,11 @@ function rowSlot(modelId) {
 }
 
 function sourceDates(board) {
+  const checkedAt = snapshotHistory.find((entry) => entry.id === board.carriedForward?.from)?.checkedAt ?? snapshot.checkedAt;
   return [
     board.officialDate && t('officialDate', { date: board.officialDate }),
     board.sourceVersion && t('version', { version: board.sourceVersion }),
-    !board.officialDate && t('checkedDate', { date: formatCheckedAt(snapshot.checkedAt, false) })
+    !board.officialDate && t('checkedDate', { date: formatCheckedAt(checkedAt, false) })
   ].filter(Boolean);
 }
 
@@ -438,8 +439,27 @@ function describeChange(change) {
   }
 }
 
+function timelineHighlights(changes) {
+  const priority = (change) => {
+    if (change.type === 'board-added' || change.type === 'board-removed') return 5;
+    if (change.type === 'model-moved') {
+      if (change.rank.from !== change.rank.to) return Math.min(change.rank.from, change.rank.to) === 1 ? 5 : 2;
+      return change.rank.to === 1 ? 3 : 0;
+    }
+    if (change.type === 'model-added' || change.type === 'model-removed') return 4;
+    return change.field === 'officialDate' || change.field === 'sourceVersion' ? 1 : 0;
+  };
+  const candidates = changes.filter(priority).sort((a, b) => priority(b) - priority(a));
+  const boards = new Set();
+  return candidates.filter((change) => {
+    if (boards.has(change.boardId) && priority(change) < 4) return false;
+    boards.add(change.boardId);
+    return true;
+  }).slice(0, 5);
+}
+
 function renderTimeline() {
-  byId('update-timeline').innerHTML = snapshotHistory.slice().reverse().map((entry, index) => {
+  const cards = snapshotHistory.slice().reverse().map((entry, index) => {
     const counts = entry.counts;
     const chips = entry.baseline
       ? [t('baseline'), t('countBoards', { count: entry.boardCount }), t('countRows', { count: entry.rowCount }), t('countModels', { count: entry.modelCount })]
@@ -456,12 +476,31 @@ function renderTimeline() {
     const changeList = entry.changes.length
       ? '<details><summary>' + t('showChanges', { count: entry.changes.length }) + '</summary><ul class="change-list">' + entry.changes.map((change) => '<li>' + describeChange(change) + '</li>').join('') + '</ul></details>'
       : '';
+    const highlights = timelineHighlights(entry.changes);
+    const coverage = '<p class="timeline-coverage">' + [t('countBoards', { count: entry.boardCount }),
+      t('countRows', { count: entry.rowCount }), t('countModels', { count: entry.modelCount })].map(escapeHtml).join(' · ') + '</p>';
+    const carried = entry.carriedForwardDetails || [];
+    const carryList = carried.length
+      ? '<details><summary>' + t('carryReasons', { count: carried.length }) + '</summary><ul class="change-list">'
+        + carried.map((board) => '<li><a href="' + escapeHtml(board.url) + '" target="_blank" rel="noreferrer">'
+          + escapeHtml(officialEnglishBoard(board.id)?.title ?? board.title) + '</a> · '
+          + escapeHtml(t('carrySnapshot', { id: board.from })) + '<br>' + dataHtml(board.reason) + '</li>').join('')
+        + '</ul></details>'
+      : '';
     return '<li class="timeline-item' + (index === 0 ? ' is-latest' : '') + '"><time datetime="' + escapeHtml(entry.checkedAt) + '">' + formatCheckedAt(entry.checkedAt) + '</time>'
       + '<div class="timeline-body"><p class="timeline-summary">' + dataHtml(entry.summary) + '</p>'
       + '<p class="timeline-by">' + dataHtml(entry.checkedBy) + ' · ' + escapeHtml(entry.id) + '</p>'
+      + (entry.baseline ? '' : coverage)
+      + (highlights.length ? '<ul class="change-list timeline-highlights">' + highlights.map((change) =>
+        '<li>' + describeChange(change) + '</li>').join('') + '</ul>' : '')
       + '<div class="chips">' + (chips.length ? chips : [t('noChanges')]).map((chip) => '<span>' + escapeHtml(chip) + '</span>').join('') + '</div>'
-      + changeList + '</div></li>';
-  }).join('');
+      + carryList + changeList + '</div></li>';
+  });
+  byId('update-timeline').innerHTML = cards.slice(0, 2).join('');
+  const older = cards.slice(2);
+  byId('update-archive').hidden = older.length === 0;
+  byId('update-archive-label').textContent = t('olderUpdates', { count: older.length });
+  byId('update-archive-list').innerHTML = older.join('');
 }
 
 function renderMethods() {
@@ -691,7 +730,7 @@ function renderPageLanguage() {
     '<option value="' + escapeHtml(category.id) + '">' + dataHtml(category.label) + '</option>').join('');
   if (spotId) spotCategory.value = spotId;
 
-  const details = [...document.querySelectorAll('#category-panel details, #update-timeline details')];
+  const details = [...document.querySelectorAll('#category-panel details, #updates details')];
   const openDetails = details.map((detail) => detail.open);
   renderCategoryTabs();
   renderHero();
@@ -701,7 +740,7 @@ function renderPageLanguage() {
   renderTimeline();
   renderMethods();
   renderTray();
-  document.querySelectorAll('#category-panel details, #update-timeline details').forEach((detail, index) => {
+  document.querySelectorAll('#category-panel details, #updates details').forEach((detail, index) => {
     if (openDetails[index]) detail.open = true;
   });
   sizeRankingNav();
