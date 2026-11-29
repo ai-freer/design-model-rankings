@@ -23,10 +23,10 @@ const SHORT_SOURCE_NAMES = new Map([
 ]);
 
 function groupBoards(boards) {
-  const multipleSources = new Set(boards.map((board) => board.source.name)).size > 1;
+  const showSource = boards.length > 1;
   const groups = new Map();
   for (const board of boards) {
-    const key = board.module || (multipleSources ? board.source.name : '');
+    const key = board.module || (showSource ? board.source.name : '');
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(board);
   }
