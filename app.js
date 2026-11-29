@@ -339,25 +339,130 @@ function syncPickedRows() {
   }
 }
 
-function modelOptions(placeholder, excludedId) {
-  const groups = new Map();
-  const locale = language === 'en' ? 'en' : undefined;
-  const sorted = [...models.values()].sort((first, second) => translateData(first.provider).localeCompare(translateData(second.provider), locale)
-    || translateData(first.name).localeCompare(translateData(second.name), locale));
-  for (const model of sorted) {
-    if (!groups.has(model.provider)) groups.set(model.provider, []);
-    groups.get(model.provider).push(model);
+function createModelPicker(slot, otherSlot) {
+  const id = 'pick-' + slot.toLowerCase();
+  const trigger = byId(id);
+  const value = byId(id + '-value');
+  const menu = byId(id + '-menu');
+  const picker = trigger.closest('.picker');
+  const search = menu.querySelector('input');
+  const listbox = byId(id + '-options');
+  const empty = menu.querySelector('.picker-empty');
+  let active = null;
+
+  function setActive(option) {
+    active?.classList.remove('is-active');
+    active = option;
+    if (!active) {
+      search.removeAttribute('aria-activedescendant');
+      return;
+    }
+    active.classList.add('is-active');
+    search.setAttribute('aria-activedescendant', active.id);
+    active.scrollIntoView({ block: 'nearest' });
   }
-  return '<option value="none">' + placeholder + '</option>' + [...groups].map(([provider, list]) => '<optgroup label="' + dataHtml(provider) + '">'
-    + list.map((model) => '<option value="' + escapeHtml(model.modelId) + '"' + (model.modelId === excludedId ? ' disabled' : '') + '>' + dataHtml(model.name) + '</option>').join('')
-    + '</optgroup>').join('');
+
+  function renderOptions() {
+    setActive(null);
+    const query = search.value.normalize('NFKC').toLowerCase().trim();
+    const terms = query.split(/\s+/);
+    const locale = language === 'en' ? 'en' : undefined;
+    const groups = new Map();
+    const matchingModels = [...models.values()].filter(({ name, provider, modelId }) => {
+      if (!query) return true;
+      const text = [name, provider, modelId, translateData(name), translateData(provider)].join(' ').normalize('NFKC').toLowerCase();
+      return terms.every((term) => text.includes(term));
+    }).sort((first, second) => translateData(first.provider).localeCompare(translateData(second.provider), locale)
+      || translateData(first.name).localeCompare(translateData(second.name), locale));
+
+    for (const model of matchingModels) {
+      if (!groups.has(model.provider)) groups.set(model.provider, []);
+      groups.get(model.provider).push(model);
+    }
+
+    const renderOption = (modelId, label) => '<div class="picker-option" role="option" id="' + id + '-option-' + escapeHtml(modelId)
+      + '" data-model-id="' + escapeHtml(modelId) + '" aria-selected="' + (state['pick' + slot] === modelId) + '"'
+      + (modelId !== 'none' && modelId === state['pick' + otherSlot] ? ' aria-disabled="true"' : '') + '>' + escapeHtml(label) + '</div>';
+    listbox.innerHTML = (query ? '' : renderOption('none', t('chooseModel', { slot })))
+      + [...groups].map(([provider, entries]) => '<div role="group" aria-label="' + dataHtml(provider) + '">'
+        + '<div class="picker-provider" aria-hidden="true">' + dataHtml(provider) + '</div>'
+        + entries.map((model) => renderOption(model.modelId, translateData(model.name))).join('') + '</div>').join('');
+    listbox.scrollTop = 0;
+    empty.textContent = query && !matchingModels.length ? t('noMatchingModels') : '';
+  }
+
+  function open() {
+    search.value = '';
+    menu.hidden = false;
+    trigger.setAttribute('aria-expanded', 'true');
+    renderOptions();
+    search.focus();
+  }
+
+  function close(restoreFocus = false) {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+    setActive(null);
+    if (restoreFocus) trigger.focus();
+  }
+
+  function selectOption(option) {
+    if (!option || option.getAttribute('aria-disabled') === 'true') return;
+    state['pick' + slot] = option.dataset.modelId;
+    state.userPicked = true;
+    close(true);
+    updateComparison();
+  }
+
+  trigger.addEventListener('click', () => menu.hidden ? open() : close());
+  trigger.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowDown' || !menu.hidden) return;
+    event.preventDefault();
+    open();
+  });
+  search.addEventListener('input', renderOptions);
+  search.addEventListener('keydown', (event) => {
+    if (event.isComposing) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close(true);
+    } else if (['ArrowDown', 'ArrowUp', 'Enter'].includes(event.key)) {
+      event.preventDefault();
+      const options = [...listbox.querySelectorAll('[role="option"]:not([aria-disabled="true"])')];
+      if (event.key === 'Enter') {
+        selectOption(active || (search.value.trim() ? options[0] : undefined));
+      } else {
+        const index = options.indexOf(active);
+        const next = event.key === 'ArrowDown'
+          ? Math.min(index + 1, options.length - 1)
+          : index < 0 ? options.length - 1 : Math.max(0, index - 1);
+        setActive(options[next]);
+      }
+    }
+  });
+  listbox.addEventListener('mousedown', (event) => {
+    if (event.target.closest('[role="option"]')) event.preventDefault();
+  });
+  listbox.addEventListener('click', (event) => selectOption(event.target.closest('[role="option"]')));
+  picker.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !picker.contains(event.relatedTarget)) close();
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (!picker.contains(event.target)) close();
+  });
+
+  return () => {
+    close();
+    const model = models.get(state['pick' + slot]);
+    value.textContent = model ? translateData(model.name) : t('chooseModel', { slot });
+    search.placeholder = t('searchModels');
+    search.setAttribute('aria-label', search.placeholder);
+  };
 }
 
 function renderPickers() {
-  byId('pick-a').innerHTML = modelOptions(t('chooseModel', { slot: 'A' }), state.pickB);
-  byId('pick-b').innerHTML = modelOptions(t('chooseModel', { slot: 'B' }), state.pickA);
-  byId('pick-a').value = state.pickA;
-  byId('pick-b').value = state.pickB;
+  for (const render of modelPickers) render();
   byId('clear-picks').disabled = state.pickA === 'none' && state.pickB === 'none';
   byId('swap-picks').disabled = state.pickA === 'none' && state.pickB === 'none';
 }
@@ -672,17 +777,7 @@ document.addEventListener('click', (event) => {
   }
 });
 
-byId('pick-a').addEventListener('change', (event) => {
-  state.pickA = event.target.value;
-  state.userPicked = true;
-  updateComparison();
-});
-
-byId('pick-b').addEventListener('change', (event) => {
-  state.pickB = event.target.value;
-  state.userPicked = true;
-  updateComparison();
-});
+const modelPickers = [createModelPicker('A', 'B'), createModelPicker('B', 'A')];
 
 byId('swap-picks').addEventListener('click', () => {
   [state.pickA, state.pickB] = [state.pickB, state.pickA];

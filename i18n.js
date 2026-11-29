@@ -93,6 +93,8 @@ const messages = {
   trackLabel: ['得分 {score}，截断横轴 {min} 至 {max}', '{metric} {score}, truncated axis {min} to {max}'],
   trackInterval: ['，95% 置信区间 {interval}', ', 95% confidence interval {interval}'],
   chooseModel: ['选择模型 {slot}', 'Choose model {slot}'],
+  searchModels: ['搜索模型或提供商', 'Search models or providers'],
+  noMatchingModels: ['未找到匹配的模型', 'No matching models'],
   addModelHelp: ['从上方下拉框或任意排名行加入', 'Use the dropdown above or add a model from a ranking row'],
   modelBoardCount: ['出现在 {count} 个榜单', 'Appears on {count} leaderboards'],
   modelOneBoard: ['出现在 {count} 个榜单', 'Appears on {count} leaderboard'],
