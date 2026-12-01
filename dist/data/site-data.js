@@ -1,13 +1,13 @@
 // 由 node scripts/rankings.js build 生成，请修改 data/snapshots 后重新生成。
 window.RANKINGS_DATA = {
   "current": {
-    "id": "2026-12-01T02-25Z",
+    "id": "2026-12-01T02-40Z",
     "schemaVersion": 1,
-    "checkedAt": "2026-12-01T11:25:17+09:00",
-    "checkedBy": "Codex · LMArena 官方榜单核验",
-    "summary": "新增 LMArena 网页 3D 应用榜，首页 3D 代表榜改为展示该榜前三。",
+    "checkedAt": "2026-12-01T11:40:39+09:00",
+    "checkedBy": "Codex · LMArena 榜单同步",
+    "summary": "同步 LMArena 网页 3D 应用榜的官方前 15 名及置信区间。",
     "notes": [
-      "本次核验 LMArena 网页 3D 应用榜的前三名、分数和评测方法，其余榜单沿用此前的快照数据。"
+      "LMArena 网页 3D 榜采用 GPT Site 已核验的官方快照，前三名与官网一致。其余榜单沿用此前的快照数据。"
     ],
     "categories": [
       {
@@ -1792,37 +1792,169 @@ window.RANKINGS_DATA = {
         "id": "webdev-3d",
         "category": "3d",
         "title": "网页 3D 应用",
-        "label": "LMArena WebDev · 3D",
+        "label": "Arena 3D · WebDev",
         "source": {
           "name": "LMArena / arena.ai",
           "url": "https://arena.ai/leaderboard/code/webdev/3d",
           "detail": "https://arena.ai/blog/introducing-the-arena-3d-leaderboard"
         },
-        "officialDate": "2026-11-23",
-        "coverage": "收录官方前三名，原榜 94 个模型",
-        "method": "两个匿名模型根据同一提示各自构建网页 3D 作品，由用户投票，得分通过 Bradley–Terry 模型计算。只计入明确要求 3D 输出的对局，官方页标注 101,087 票。",
+        "coverage": "收录官方前 15 名",
+        "method": "筛选 Code Arena 中用户明确要求生成 3D 内容的任务，覆盖网页、游戏、交互世界和模拟。用户盲选两个成品，Arena 使用 Bradley–Terry 模型计算得分。",
         "rows": [
           {
             "rank": 1,
             "name": "Claude Fable 5.2 (xHigh)",
             "provider": "Anthropic",
             "score": 1933,
-            "modelId": "claude-fable-5.2"
+            "modelId": "claude-fable-5.2",
+            "ci": "1895–1970",
+            "extra": "468 票",
+            "rankRange": "1–3"
           },
           {
             "rank": 2,
             "name": "Claude Opus 5.5 (Max)",
             "provider": "Anthropic",
             "score": 1915,
-            "modelId": "claude-opus-5.5"
+            "modelId": "claude-opus-5.5",
+            "ci": "1886–1943",
+            "extra": "826 票",
+            "rankRange": "1–4"
           },
           {
             "rank": 3,
             "name": "GPT-6.2 Sol (Max)",
             "provider": "OpenAI",
             "score": 1869,
-            "modelId": "gpt-6.2-sol"
+            "modelId": "gpt-6.2-sol",
+            "ci": "1840–1898",
+            "extra": "612 票",
+            "rankRange": "1–9"
+          },
+          {
+            "rank": 4,
+            "name": "Claude Sonnet 5.5 (xHigh)",
+            "provider": "Anthropic",
+            "score": 1868,
+            "modelId": "claude-sonnet-5.5-xhigh",
+            "ci": "1847–1889",
+            "extra": "1,439 票",
+            "rankRange": "2–9"
+          },
+          {
+            "rank": 5,
+            "name": "Gemini 4 Carbon (High)",
+            "provider": "Google",
+            "score": 1842,
+            "modelId": "gemini-4-carbon",
+            "ci": "1811–1873",
+            "extra": "647 票",
+            "rankRange": "3–12"
+          },
+          {
+            "rank": 6,
+            "name": "GPT-6 Astra (Max)",
+            "provider": "OpenAI",
+            "score": 1835,
+            "modelId": "gpt-6-astra",
+            "ci": "1819–1852",
+            "extra": "2,282 票",
+            "rankRange": "3–12"
+          },
+          {
+            "rank": 7,
+            "name": "Gemini 4 Neon (xHigh)",
+            "provider": "Google",
+            "score": 1832,
+            "modelId": "gemini-4-neon",
+            "ci": "1802–1862",
+            "extra": "538 票",
+            "rankRange": "3–12"
+          },
+          {
+            "rank": 8,
+            "name": "Qwen4-Max (xHigh)",
+            "provider": "Alibaba",
+            "score": 1825,
+            "modelId": "qwen4-max",
+            "ci": "1786–1864",
+            "extra": "352 票",
+            "rankRange": "3–14"
+          },
+          {
+            "rank": 9,
+            "name": "GPT-6.2 Astra (Max)",
+            "provider": "OpenAI",
+            "score": 1818,
+            "modelId": "gpt-6.2-astra",
+            "ci": "1788–1848",
+            "extra": "569 票",
+            "rankRange": "3–14"
+          },
+          {
+            "rank": 10,
+            "name": "Claude Sonnet 5.5 (High)",
+            "provider": "Anthropic",
+            "score": 1817,
+            "modelId": "claude-sonnet-5.5-high",
+            "ci": "1801–1832",
+            "extra": "2,270 票",
+            "rankRange": "5–12"
+          },
+          {
+            "rank": 11,
+            "name": "Claude Fable 5.1 (Max)",
+            "provider": "Anthropic",
+            "score": 1808,
+            "modelId": "claude-fable-5.1",
+            "ci": "1792–1824",
+            "extra": "2,220 票",
+            "rankRange": "5–14"
+          },
+          {
+            "rank": 12,
+            "name": "GPT-6.1 Sol (Max)",
+            "provider": "OpenAI",
+            "score": 1802,
+            "modelId": "gpt-6.1-sol",
+            "ci": "1784–1820",
+            "extra": "1,588 票",
+            "rankRange": "5–14"
+          },
+          {
+            "rank": 13,
+            "name": "Gemini 4 Hydrogen (xHigh)",
+            "provider": "Google",
+            "score": 1769,
+            "modelId": "gemini-4-hydrogen",
+            "ci": "1741–1797",
+            "extra": "554 票",
+            "rankRange": "9–16"
+          },
+          {
+            "rank": 14,
+            "name": "Muse Wonder Full (Max)",
+            "provider": "Meta",
+            "score": 1764,
+            "modelId": "muse-wonder-full",
+            "ci": "1729–1800",
+            "extra": "400 票",
+            "rankRange": "9–17"
+          },
+          {
+            "rank": 15,
+            "name": "GPT-6.1 Terra (Max)",
+            "provider": "OpenAI",
+            "score": 1731,
+            "modelId": "gpt-6.1-terra",
+            "ci": "1713–1749",
+            "extra": "1,390 票",
+            "rankRange": "13–20"
           }
+        ],
+        "officialDate": "2026-11-23",
+        "notes": [
+          "名次、分数、区间及票数采用同一次 Arena 官网快照。"
         ]
       },
       {
@@ -15533,6 +15665,464 @@ window.RANKINGS_DATA = {
           "boardId": "webdev-3d",
           "boardTitle": "网页 3D 应用",
           "rows": 3
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01T02-40Z",
+      "checkedAt": "2026-12-01T11:40:39+09:00",
+      "checkedBy": "Codex · LMArena 榜单同步",
+      "summary": "同步 LMArena 网页 3D 应用榜的官方前 15 名及置信区间。",
+      "baseline": false,
+      "previousId": "2026-12-01T02-25Z",
+      "boardCount": 37,
+      "rowCount": 524,
+      "modelCount": 160,
+      "carriedForwardBoards": [
+        "webdev-overall",
+        "webdev-games",
+        "webdev-html",
+        "webdev-react",
+        "arena-image-webdev",
+        "designarena-agentic",
+        "da-overall",
+        "da-front",
+        "contra-fdb",
+        "asage-designbench",
+        "openart-graphic-design-image",
+        "da-svg",
+        "da-slides",
+        "aa-3d",
+        "spline-3d",
+        "da-3d",
+        "da-blender",
+        "rapidata-image-3d",
+        "rapidata-code-3d",
+        "lmarena-text",
+        "arena-creative-writing",
+        "arena-t2i",
+        "lmarena-art",
+        "arena-commercial-image",
+        "aa-t2i",
+        "lmarena-edit",
+        "arena-multi-image-edit",
+        "aa-edit",
+        "arena-t2v",
+        "arena-i2v",
+        "aa-t2v",
+        "aa-i2v",
+        "openart-ads-video",
+        "openart-film-video",
+        "openart-motion-design-video",
+        "arena-video-edit"
+      ],
+      "carriedForwardDetails": [
+        {
+          "id": "webdev-overall",
+          "title": "Arena WebDev 综合榜",
+          "url": "https://arena.ai/leaderboard/code/webdev",
+          "from": "2026-11-27T19-01Z",
+          "reason": "官方页面可确认 2026-11-23 的当前人类评测顺序、榜首分数与总票数，但页面混入 AutoEval 行，且本次无法稳定取得人类前 15 名全部分数、置信区间和票数；保留上期完整行数据，避免混用不同截点字段。"
+        },
+        {
+          "id": "webdev-games",
+          "title": "游戏开发",
+          "url": "https://arena.ai/leaderboard/code/webdev/gaming",
+          "from": "2026-11-27T19-01Z",
+          "reason": "官方页面可确认 2026-11-23 的当前前 15 名顺序、榜首分数与总票数，但本次仍无法稳定取得全部分数、置信区间和票数；保留上期完整行数据，避免混用不同截点字段。"
+        },
+        {
+          "id": "webdev-html",
+          "title": "HTML",
+          "url": "https://arena.ai/leaderboard/code/webdev/html",
+          "from": "2026-11-27T19-01Z",
+          "reason": "官方页面可确认 2026-11-23 的当前前 15 名顺序已经变化及部分分数，但本次仍无法稳定取得全部分数、置信区间和票数；保留上期完整行数据，避免混用不同截点字段。"
+        },
+        {
+          "id": "webdev-react",
+          "title": "React",
+          "url": "https://arena.ai/leaderboard/code/webdev/react",
+          "from": "2026-11-27T19-01Z",
+          "reason": "官方页面可确认 2026-11-23 的当前前 15 名顺序及榜首分数已经变化，但本次仍无法稳定取得全部分数、置信区间和票数；保留上期完整行数据，避免混用不同截点字段。"
+        },
+        {
+          "id": "arena-image-webdev",
+          "title": "截图转前端",
+          "url": "https://arena.ai/leaderboard/code/image-to-webdev",
+          "from": "2026-11-27T19-01Z",
+          "reason": "官方页面可确认 2026-11-20 的当前前 15 名顺序、榜首分数与总票数，但本次仍无法稳定取得全部分数、置信区间和票数；保留上期完整行数据，避免混用不同截点字段。"
+        },
+        {
+          "id": "designarena-agentic",
+          "title": "DesignArena 代理任务综合",
+          "url": "https://www.designarena.ai/leaderboard?section=overall-agentic&tab=overall",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "da-overall",
+          "title": "单轮 HTML 综合",
+          "url": "https://www.designarena.ai/leaderboard?board=code&section=overall",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "da-front",
+          "title": "代理式网站设计",
+          "url": "https://www.designarena.ai/leaderboard?board=webapps&section=website",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "contra-fdb",
+          "title": "真实网站设计",
+          "url": "https://contralabs.com/frontierdesign/leaderboard",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "asage-designbench",
+          "title": "品牌与平面设计",
+          "url": "https://www.asage.ai/research/designbench/",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "openart-graphic-design-image",
+          "title": "平面设计偏好",
+          "url": "https://openart.ai/arena/leaderboard#board-graphic-design-image",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "da-svg",
+          "title": "SVG 图形",
+          "url": "https://www.designarena.ai/leaderboard/svgs",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "da-slides",
+          "title": "演示文稿",
+          "url": "https://www.designarena.ai/leaderboard/slides",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "aa-3d",
+          "title": "3D 场景",
+          "url": "https://artificialanalysis.ai/evaluations/aa-3d/",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "spline-3d",
+          "title": "Spline 交互场景",
+          "url": "https://spline.design/arena",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "da-3d",
+          "title": "单轮 3D 设计",
+          "url": "https://www.designarena.ai/leaderboard/3d-design",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "da-blender",
+          "title": "Blender 设计",
+          "url": "https://www.designarena.ai/leaderboard?board=blender&section=3d",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "rapidata-image-3d",
+          "title": "图生 3D 资产",
+          "url": "https://www.benchmark.ai/image-to-3d",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "rapidata-code-3d",
+          "title": "文字转 Three.js",
+          "url": "https://www.benchmark.ai/text-to-3d-code",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "lmarena-text",
+          "title": "综合文本",
+          "url": "https://arena.ai/leaderboard/chat/text",
+          "from": "2026-11-27T19-01Z",
+          "reason": "官方页面可确认 2026-11-22 的当前前 15 名顺序与部分模型分数，但未稳定展示全部分数；保留上期完整行数据，避免混用不同截点字段。"
+        },
+        {
+          "id": "arena-creative-writing",
+          "title": "创意写作",
+          "url": "https://arena.ai/leaderboard/chat/text/creative-writing",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "arena-t2i",
+          "title": "文生图总榜",
+          "url": "https://arena.ai/leaderboard/image/text-to-image",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "lmarena-art",
+          "title": "艺术生图",
+          "url": "https://arena.ai/leaderboard/image/text-to-image/art",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "arena-commercial-image",
+          "title": "商品与品牌生图",
+          "url": "https://arena.ai/leaderboard/image/text-to-image/commercial-design",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "aa-t2i",
+          "title": "生图",
+          "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "lmarena-edit",
+          "title": "单图编辑",
+          "url": "https://arena.ai/leaderboard/image/image-edit/single-image",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "arena-multi-image-edit",
+          "title": "多图编辑",
+          "url": "https://arena.ai/leaderboard/image/image-edit/multi-image",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "aa-edit",
+          "title": "改图",
+          "url": "https://artificialanalysis.ai/image/leaderboard/editing",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "arena-t2v",
+          "title": "文生视频",
+          "url": "https://arena.ai/leaderboard/video/text-to-video",
+          "from": "2026-11-27T19-01Z",
+          "reason": "官方页面可确认 2026-11-08 的当前前 15 名顺序已经变化及部分模型分数，但未稳定展示全部分数；保留上期完整行数据，避免混用不同截点字段。"
+        },
+        {
+          "id": "arena-i2v",
+          "title": "图生视频",
+          "url": "https://arena.ai/leaderboard/video/image-to-video",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "aa-t2v",
+          "title": "文生视频 · 有声",
+          "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "aa-i2v",
+          "title": "图生视频 · 有声",
+          "url": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "openart-ads-video",
+          "title": "商业广告",
+          "url": "https://openart.ai/arena/leaderboard#board-ads-video",
+          "from": "2026-11-29T15-50Z",
+          "reason": "本次核验聚焦 LMArena 网页 3D 应用榜。"
+        },
+        {
+          "id": "openart-film-video",
+          "title": "影视视频",
+          "url": "https://openart.ai/arena/leaderboard#board-film-video",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "openart-motion-design-video",
+          "title": "动态设计",
+          "url": "https://openart.ai/arena/leaderboard#board-motion-design-video",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "arena-video-edit",
+          "title": "视频编辑",
+          "url": "https://arena.ai/leaderboard/video/video-edit",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        }
+      ],
+      "newModels": [],
+      "counts": {
+        "board-added": 0,
+        "board-removed": 0,
+        "board-updated": 3,
+        "model-added": 12,
+        "model-removed": 0,
+        "model-moved": 0
+      },
+      "changes": [
+        {
+          "type": "board-updated",
+          "boardId": "webdev-3d",
+          "boardTitle": "网页 3D 应用",
+          "field": "label",
+          "from": "LMArena WebDev · 3D",
+          "to": "Arena 3D · WebDev"
+        },
+        {
+          "type": "board-updated",
+          "boardId": "webdev-3d",
+          "boardTitle": "网页 3D 应用",
+          "field": "coverage",
+          "from": "收录官方前三名，原榜 94 个模型",
+          "to": "收录官方前 15 名"
+        },
+        {
+          "type": "board-updated",
+          "boardId": "webdev-3d",
+          "boardTitle": "网页 3D 应用",
+          "field": "method",
+          "from": "两个匿名模型根据同一提示各自构建网页 3D 作品，由用户投票，得分通过 Bradley–Terry 模型计算。只计入明确要求 3D 输出的对局，官方页标注 101,087 票。",
+          "to": "筛选 Code Arena 中用户明确要求生成 3D 内容的任务，覆盖网页、游戏、交互世界和模拟。用户盲选两个成品，Arena 使用 Bradley–Terry 模型计算得分。"
+        },
+        {
+          "type": "model-added",
+          "boardId": "webdev-3d",
+          "boardTitle": "网页 3D 应用",
+          "modelId": "claude-sonnet-5.5-xhigh",
+          "name": "Claude Sonnet 5.5 (xHigh)",
+          "provider": "Anthropic",
+          "rank": 4,
+          "score": 1868
+        },
+        {
+          "type": "model-added",
+          "boardId": "webdev-3d",
+          "boardTitle": "网页 3D 应用",
+          "modelId": "gemini-4-carbon",
+          "name": "Gemini 4 Carbon (High)",
+          "provider": "Google",
+          "rank": 5,
+          "score": 1842
+        },
+        {
+          "type": "model-added",
+          "boardId": "webdev-3d",
+          "boardTitle": "网页 3D 应用",
+          "modelId": "gpt-6-astra",
+          "name": "GPT-6 Astra (Max)",
+          "provider": "OpenAI",
+          "rank": 6,
+          "score": 1835
+        },
+        {
+          "type": "model-added",
+          "boardId": "webdev-3d",
+          "boardTitle": "网页 3D 应用",
+          "modelId": "gemini-4-neon",
+          "name": "Gemini 4 Neon (xHigh)",
+          "provider": "Google",
+          "rank": 7,
+          "score": 1832
+        },
+        {
+          "type": "model-added",
+          "boardId": "webdev-3d",
+          "boardTitle": "网页 3D 应用",
+          "modelId": "qwen4-max",
+          "name": "Qwen4-Max (xHigh)",
+          "provider": "Alibaba",
+          "rank": 8,
+          "score": 1825
+        },
+        {
+          "type": "model-added",
+          "boardId": "webdev-3d",
+          "boardTitle": "网页 3D 应用",
+          "modelId": "gpt-6.2-astra",
+          "name": "GPT-6.2 Astra (Max)",
+          "provider": "OpenAI",
+          "rank": 9,
+          "score": 1818
+        },
+        {
+          "type": "model-added",
+          "boardId": "webdev-3d",
+          "boardTitle": "网页 3D 应用",
+          "modelId": "claude-sonnet-5.5-high",
+          "name": "Claude Sonnet 5.5 (High)",
+          "provider": "Anthropic",
+          "rank": 10,
+          "score": 1817
+        },
+        {
+          "type": "model-added",
+          "boardId": "webdev-3d",
+          "boardTitle": "网页 3D 应用",
+          "modelId": "claude-fable-5.1",
+          "name": "Claude Fable 5.1 (Max)",
+          "provider": "Anthropic",
+          "rank": 11,
+          "score": 1808
+        },
+        {
+          "type": "model-added",
+          "boardId": "webdev-3d",
+          "boardTitle": "网页 3D 应用",
+          "modelId": "gpt-6.1-sol",
+          "name": "GPT-6.1 Sol (Max)",
+          "provider": "OpenAI",
+          "rank": 12,
+          "score": 1802
+        },
+        {
+          "type": "model-added",
+          "boardId": "webdev-3d",
+          "boardTitle": "网页 3D 应用",
+          "modelId": "gemini-4-hydrogen",
+          "name": "Gemini 4 Hydrogen (xHigh)",
+          "provider": "Google",
+          "rank": 13,
+          "score": 1769
+        },
+        {
+          "type": "model-added",
+          "boardId": "webdev-3d",
+          "boardTitle": "网页 3D 应用",
+          "modelId": "muse-wonder-full",
+          "name": "Muse Wonder Full (Max)",
+          "provider": "Meta",
+          "rank": 14,
+          "score": 1764
+        },
+        {
+          "type": "model-added",
+          "boardId": "webdev-3d",
+          "boardTitle": "网页 3D 应用",
+          "modelId": "gpt-6.1-terra",
+          "name": "GPT-6.1 Terra (Max)",
+          "provider": "OpenAI",
+          "rank": 15,
+          "score": 1731
         }
       ]
     }
