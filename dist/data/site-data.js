@@ -1,13 +1,13 @@
 // 由 node scripts/rankings.js build 生成，请修改 data/snapshots 后重新生成。
 window.RANKINGS_DATA = {
   "current": {
-    "id": "2026-11-29T15-50Z",
+    "id": "2026-12-01T02-25Z",
     "schemaVersion": 1,
-    "checkedAt": "2026-11-30T00:50:16+09:00",
-    "checkedBy": "Codex · OpenArt Arena 官方榜单核验",
-    "summary": "视频分类新增 OpenArt Arena 商业广告榜（Ads），收录官方详情榜全部 11 个模型。",
+    "checkedAt": "2026-12-01T11:25:17+09:00",
+    "checkedBy": "Codex · LMArena 官方榜单核验",
+    "summary": "新增 LMArena 网页 3D 应用榜，首页 3D 代表榜改为展示该榜前三。",
     "notes": [
-      "本次只核验 OpenArt Arena 的 Ads 详情榜与评测方法，其余 35 个榜单沿用此前的快照数据。"
+      "本次核验 LMArena 网页 3D 应用榜的前三名、分数和评测方法，其余榜单沿用此前的快照数据。"
     ],
     "categories": [
       {
@@ -28,8 +28,8 @@ window.RANKINGS_DATA = {
         "id": "3d",
         "label": "3D",
         "description": "交互场景、Blender 作品和从图片生成的 3D 资产",
-        "representativeBoard": "aa-3d",
-        "selectionReason": "比较从文字描述搭建 Three.js 交互场景的成果，适合选择场景生成模型。"
+        "representativeBoard": "webdev-3d",
+        "selectionReason": "根据真实用户投票比较浏览器里的 3D 游戏、场景、模拟和应用。"
       },
       {
         "id": "text",
@@ -1787,6 +1787,43 @@ window.RANKINGS_DATA = {
           "from": "2026-11-28T18-58Z",
           "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
         }
+      },
+      {
+        "id": "webdev-3d",
+        "category": "3d",
+        "title": "网页 3D 应用",
+        "label": "LMArena WebDev · 3D",
+        "source": {
+          "name": "LMArena / arena.ai",
+          "url": "https://arena.ai/leaderboard/code/webdev/3d",
+          "detail": "https://arena.ai/blog/introducing-the-arena-3d-leaderboard"
+        },
+        "officialDate": "2026-11-23",
+        "coverage": "收录官方前三名，原榜 94 个模型",
+        "method": "两个匿名模型根据同一提示各自构建网页 3D 作品，由用户投票，得分通过 Bradley–Terry 模型计算。只计入明确要求 3D 输出的对局，官方页标注 101,087 票。",
+        "rows": [
+          {
+            "rank": 1,
+            "name": "Claude Fable 5.2 (xHigh)",
+            "provider": "Anthropic",
+            "score": 1933,
+            "modelId": "claude-fable-5.2"
+          },
+          {
+            "rank": 2,
+            "name": "Claude Opus 5.5 (Max)",
+            "provider": "Anthropic",
+            "score": 1915,
+            "modelId": "claude-opus-5.5"
+          },
+          {
+            "rank": 3,
+            "name": "GPT-6.2 Sol (Max)",
+            "provider": "OpenAI",
+            "score": 1869,
+            "modelId": "gpt-6.2-sol"
+          }
+        ]
       },
       {
         "id": "aa-3d",
@@ -4805,7 +4842,11 @@ window.RANKINGS_DATA = {
         ],
         "notes": [
           "MiniMax H3 为 1,000 分锚点，原榜未给出该条总分的置信区间。"
-        ]
+        ],
+        "carriedForward": {
+          "from": "2026-11-29T15-50Z",
+          "reason": "本次核验聚焦 LMArena 网页 3D 应用榜。"
+        }
       },
       {
         "id": "openart-film-video",
@@ -5115,9 +5156,9 @@ window.RANKINGS_DATA = {
       }
     ],
     "overview": {
-      "version": 2,
-      "policy": "每个方向选一张有公开排名、任务明确的代表榜。前端和文本采用各自的综合榜，3D 看交互场景，视频看参考图生成有声片段。前三沿用当期官方排序，分差只在同榜内计算，两项都有置信区间时标注是否重叠。",
-      "revisionNote": "首页选榜 v2：3D 从 Spline 改为 AA-3D 场景，文本从创意写作改为综合文本，视频从文生视频改为有声图生视频。"
+      "version": 3,
+      "policy": "每个方向选一张有公开排名、任务明确的代表榜。前端和文本采用各自的综合榜，3D 看浏览器中的 3D 应用，视频看参考图生成有声片段。前三沿用当期官方排序，分差只在同榜内计算，两项都有置信区间时标注是否重叠。",
+      "revisionNote": "首页 3D 改用 LMArena 网页 3D 应用榜，覆盖真实用户请求的浏览器 3D 游戏、场景、模拟和应用。"
     }
   },
   "providers": {
@@ -15172,6 +15213,326 @@ window.RANKINGS_DATA = {
           "boardId": "openart-ads-video",
           "boardTitle": "商业广告",
           "rows": 11
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01T02-25Z",
+      "checkedAt": "2026-12-01T11:25:17+09:00",
+      "checkedBy": "Codex · LMArena 官方榜单核验",
+      "summary": "新增 LMArena 网页 3D 应用榜，首页 3D 代表榜改为展示该榜前三。",
+      "baseline": false,
+      "previousId": "2026-11-29T15-50Z",
+      "boardCount": 37,
+      "rowCount": 512,
+      "modelCount": 160,
+      "carriedForwardBoards": [
+        "webdev-overall",
+        "webdev-games",
+        "webdev-html",
+        "webdev-react",
+        "arena-image-webdev",
+        "designarena-agentic",
+        "da-overall",
+        "da-front",
+        "contra-fdb",
+        "asage-designbench",
+        "openart-graphic-design-image",
+        "da-svg",
+        "da-slides",
+        "aa-3d",
+        "spline-3d",
+        "da-3d",
+        "da-blender",
+        "rapidata-image-3d",
+        "rapidata-code-3d",
+        "lmarena-text",
+        "arena-creative-writing",
+        "arena-t2i",
+        "lmarena-art",
+        "arena-commercial-image",
+        "aa-t2i",
+        "lmarena-edit",
+        "arena-multi-image-edit",
+        "aa-edit",
+        "arena-t2v",
+        "arena-i2v",
+        "aa-t2v",
+        "aa-i2v",
+        "openart-ads-video",
+        "openart-film-video",
+        "openart-motion-design-video",
+        "arena-video-edit"
+      ],
+      "carriedForwardDetails": [
+        {
+          "id": "webdev-overall",
+          "title": "Arena WebDev 综合榜",
+          "url": "https://arena.ai/leaderboard/code/webdev",
+          "from": "2026-11-27T19-01Z",
+          "reason": "官方页面可确认 2026-11-23 的当前人类评测顺序、榜首分数与总票数，但页面混入 AutoEval 行，且本次无法稳定取得人类前 15 名全部分数、置信区间和票数；保留上期完整行数据，避免混用不同截点字段。"
+        },
+        {
+          "id": "webdev-games",
+          "title": "游戏开发",
+          "url": "https://arena.ai/leaderboard/code/webdev/gaming",
+          "from": "2026-11-27T19-01Z",
+          "reason": "官方页面可确认 2026-11-23 的当前前 15 名顺序、榜首分数与总票数，但本次仍无法稳定取得全部分数、置信区间和票数；保留上期完整行数据，避免混用不同截点字段。"
+        },
+        {
+          "id": "webdev-html",
+          "title": "HTML",
+          "url": "https://arena.ai/leaderboard/code/webdev/html",
+          "from": "2026-11-27T19-01Z",
+          "reason": "官方页面可确认 2026-11-23 的当前前 15 名顺序已经变化及部分分数，但本次仍无法稳定取得全部分数、置信区间和票数；保留上期完整行数据，避免混用不同截点字段。"
+        },
+        {
+          "id": "webdev-react",
+          "title": "React",
+          "url": "https://arena.ai/leaderboard/code/webdev/react",
+          "from": "2026-11-27T19-01Z",
+          "reason": "官方页面可确认 2026-11-23 的当前前 15 名顺序及榜首分数已经变化，但本次仍无法稳定取得全部分数、置信区间和票数；保留上期完整行数据，避免混用不同截点字段。"
+        },
+        {
+          "id": "arena-image-webdev",
+          "title": "截图转前端",
+          "url": "https://arena.ai/leaderboard/code/image-to-webdev",
+          "from": "2026-11-27T19-01Z",
+          "reason": "官方页面可确认 2026-11-20 的当前前 15 名顺序、榜首分数与总票数，但本次仍无法稳定取得全部分数、置信区间和票数；保留上期完整行数据，避免混用不同截点字段。"
+        },
+        {
+          "id": "designarena-agentic",
+          "title": "DesignArena 代理任务综合",
+          "url": "https://www.designarena.ai/leaderboard?section=overall-agentic&tab=overall",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "da-overall",
+          "title": "单轮 HTML 综合",
+          "url": "https://www.designarena.ai/leaderboard?board=code&section=overall",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "da-front",
+          "title": "代理式网站设计",
+          "url": "https://www.designarena.ai/leaderboard?board=webapps&section=website",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "contra-fdb",
+          "title": "真实网站设计",
+          "url": "https://contralabs.com/frontierdesign/leaderboard",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "asage-designbench",
+          "title": "品牌与平面设计",
+          "url": "https://www.asage.ai/research/designbench/",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "openart-graphic-design-image",
+          "title": "平面设计偏好",
+          "url": "https://openart.ai/arena/leaderboard#board-graphic-design-image",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "da-svg",
+          "title": "SVG 图形",
+          "url": "https://www.designarena.ai/leaderboard/svgs",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "da-slides",
+          "title": "演示文稿",
+          "url": "https://www.designarena.ai/leaderboard/slides",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "aa-3d",
+          "title": "3D 场景",
+          "url": "https://artificialanalysis.ai/evaluations/aa-3d/",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "spline-3d",
+          "title": "Spline 交互场景",
+          "url": "https://spline.design/arena",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "da-3d",
+          "title": "单轮 3D 设计",
+          "url": "https://www.designarena.ai/leaderboard/3d-design",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "da-blender",
+          "title": "Blender 设计",
+          "url": "https://www.designarena.ai/leaderboard?board=blender&section=3d",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "rapidata-image-3d",
+          "title": "图生 3D 资产",
+          "url": "https://www.benchmark.ai/image-to-3d",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "rapidata-code-3d",
+          "title": "文字转 Three.js",
+          "url": "https://www.benchmark.ai/text-to-3d-code",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "lmarena-text",
+          "title": "综合文本",
+          "url": "https://arena.ai/leaderboard/chat/text",
+          "from": "2026-11-27T19-01Z",
+          "reason": "官方页面可确认 2026-11-22 的当前前 15 名顺序与部分模型分数，但未稳定展示全部分数；保留上期完整行数据，避免混用不同截点字段。"
+        },
+        {
+          "id": "arena-creative-writing",
+          "title": "创意写作",
+          "url": "https://arena.ai/leaderboard/chat/text/creative-writing",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "arena-t2i",
+          "title": "文生图总榜",
+          "url": "https://arena.ai/leaderboard/image/text-to-image",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "lmarena-art",
+          "title": "艺术生图",
+          "url": "https://arena.ai/leaderboard/image/text-to-image/art",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "arena-commercial-image",
+          "title": "商品与品牌生图",
+          "url": "https://arena.ai/leaderboard/image/text-to-image/commercial-design",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "aa-t2i",
+          "title": "生图",
+          "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "lmarena-edit",
+          "title": "单图编辑",
+          "url": "https://arena.ai/leaderboard/image/image-edit/single-image",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "arena-multi-image-edit",
+          "title": "多图编辑",
+          "url": "https://arena.ai/leaderboard/image/image-edit/multi-image",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "aa-edit",
+          "title": "改图",
+          "url": "https://artificialanalysis.ai/image/leaderboard/editing",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "arena-t2v",
+          "title": "文生视频",
+          "url": "https://arena.ai/leaderboard/video/text-to-video",
+          "from": "2026-11-27T19-01Z",
+          "reason": "官方页面可确认 2026-11-08 的当前前 15 名顺序已经变化及部分模型分数，但未稳定展示全部分数；保留上期完整行数据，避免混用不同截点字段。"
+        },
+        {
+          "id": "arena-i2v",
+          "title": "图生视频",
+          "url": "https://arena.ai/leaderboard/video/image-to-video",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "aa-t2v",
+          "title": "文生视频 · 有声",
+          "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "aa-i2v",
+          "title": "图生视频 · 有声",
+          "url": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "openart-ads-video",
+          "title": "商业广告",
+          "url": "https://openart.ai/arena/leaderboard#board-ads-video",
+          "from": "2026-11-29T15-50Z",
+          "reason": "本次核验聚焦 LMArena 网页 3D 应用榜。"
+        },
+        {
+          "id": "openart-film-video",
+          "title": "影视视频",
+          "url": "https://openart.ai/arena/leaderboard#board-film-video",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "openart-motion-design-video",
+          "title": "动态设计",
+          "url": "https://openart.ai/arena/leaderboard#board-motion-design-video",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        },
+        {
+          "id": "arena-video-edit",
+          "title": "视频编辑",
+          "url": "https://arena.ai/leaderboard/video/video-edit",
+          "from": "2026-11-28T18-58Z",
+          "reason": "本次为 OpenArt Ads 的增补核验，本榜数据沿用原核验结果。"
+        }
+      ],
+      "newModels": [],
+      "counts": {
+        "board-added": 1,
+        "board-removed": 0,
+        "board-updated": 0,
+        "model-added": 0,
+        "model-removed": 0,
+        "model-moved": 0
+      },
+      "changes": [
+        {
+          "type": "board-added",
+          "boardId": "webdev-3d",
+          "boardTitle": "网页 3D 应用",
+          "rows": 3
         }
       ]
     }
