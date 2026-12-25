@@ -56,3 +56,7 @@ node scripts/rankings.js model gpt-6.2-astra
 首页每次呈现一个方向的官方前三。本站解读只使用同榜前两项公布分差与区间重叠情况。快照的 `overview` 保存规则版本、口径和修订原因。更新规则见 AGENTS.md。
 
 第三方资源许可见 [Bricolage Grotesque（SIL OFL 1.1）](LICENSES/Bricolage-Grotesque-OFL.txt) 和 [Lobe Icons（MIT）](LICENSES/Lobe-Icons-MIT.txt)。
+
+## 许可
+
+本仓库采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)（`SPDX-License-Identifier: LicenseRef-MITNC-1.0`）。全文见 [LICENSE](LICENSE)，也可查阅 [MITNC v1.0](https://github.com/the-shop/mitnc/blob/v1.0/LICENSE)。
